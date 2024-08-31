@@ -1,6 +1,6 @@
 return {
   "nvim-lualine/lualine.nvim",
-  dependencies = { "nvim-tree/nvim-web-devicons" },
+  dependencies = { "nvim-tree/nvim-web-devicons", "AndreM222/copilot-lualine" },
   config = function()
     local catppuccin_theme = require("catppuccin.utils.lualine")("mocha")
     require("lualine").setup({
@@ -15,8 +15,10 @@ return {
         lualine_c = {
           "%=", --[[ add your center components here in place of this comment ]]
         },
-        lualine_x = {},
-        lualine_y = { "filetype", "progress" },
+        lualine_x = {
+          { "copilot", show_colors = true, show_loading = true },
+        },
+        lualine_y = { { "filetype", separator = { left = "" }, left_padding = 2 }, "progress" },
         lualine_z = {
           { "location", separator = { right = "" }, left_padding = 2 },
         },

@@ -3,10 +3,11 @@ return {
   cmd = "Copilot",
   build = ":Copilot auth",
   opts = {
+    panel = {
+      enabled = false,
+    },
     suggestion = {
-      enabled = true,
-      auto_trigger = false,
-      hide_during_completion = true,
+      enabled = false,
     },
     filetypes = {
       yaml = false,
@@ -17,7 +18,6 @@ return {
       hgcommit = false,
       svn = false,
       cvs = false,
-      ["."] = false,
     },
   },
 }

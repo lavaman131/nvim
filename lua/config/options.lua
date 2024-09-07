@@ -4,5 +4,4 @@
 
 local opt = vim.opt
 
-opt.winbar = "%=%m %f"
 opt.wrap = true -- enable line wrap

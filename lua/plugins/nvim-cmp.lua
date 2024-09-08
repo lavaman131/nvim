@@ -23,6 +23,8 @@ return {
     local cmp = require("cmp")
     local luasnip = require("luasnip")
     local lspkind = require("lspkind")
+    local icons = LazyVim.config.icons
+
     -- loads vscode style snippets from installed plugins (e.g. friendly-snippets)
     require("luasnip.loaders.from_vscode").lazy_load()
 
@@ -58,7 +60,7 @@ return {
         format = lspkind.cmp_format({
           mode = "symbol",
           max_width = 50,
-          symbol_map = { Codeium = LazyVim.config.icons.kinds["Codeium"] },
+          symbol_map = { Codeium = icons.kinds["Codeium"] },
           ellipsis_char = "...",
         }),
       },

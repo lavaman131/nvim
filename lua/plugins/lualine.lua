@@ -29,9 +29,10 @@ return {
         disabled_filetypes = { statusline = { "dashboard", "alpha", "ministarter" } },
       },
       sections = {
-        lualine_a = { { "mode", separator = { left = "", right = "" }, right_padding = 2 } },
+        lualine_a = {
+          { "mode" },
+        },
         lualine_b = { "branch" },
-
         lualine_c = {
           LazyVim.lualine.root_dir(),
           {
@@ -99,7 +100,6 @@ return {
             function()
               return " " .. os.date("%R")
             end,
-            separator = { right = "", left = "" },
           },
         },
       },

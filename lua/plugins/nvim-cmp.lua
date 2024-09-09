@@ -57,10 +57,12 @@ return {
       formatting = {
         fields = { "abbr", "kind", "menu" },
         expandable_indicator = true,
+        symbol_map = { Codeium = icons.kinds["Codeium"] },
         format = lspkind.cmp_format({
           mode = "symbol",
-          max_width = 50,
-          symbol_map = { Codeium = icons.kinds["Codeium"] },
+          maxwidth = function()
+            return math.floor(0.45 * vim.o.columns)
+          end,
           ellipsis_char = "...",
         }),
       },

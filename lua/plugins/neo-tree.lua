@@ -64,7 +64,7 @@ return {
       use_libuv_file_watcher = true,
     },
     window = {
-      position = "left",
+      position = "right",
       mappings = {
         ["l"] = "open",
         ["h"] = "close_node",

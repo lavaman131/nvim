@@ -13,10 +13,18 @@ return {
     "rafamadriz/friendly-snippets", -- useful snippets
     "onsails/lspkind.nvim", -- vs-code like pictograms
     {
-      "Exafunction/codeium.nvim",
-      cmd = "Codeium",
-      build = ":Codeium Auth",
+      "zbirenbaum/copilot-cmp",
+      dependencies = "copilot.lua",
       opts = {},
+      config = function(_, opts)
+        local copilot_cmp = require("copilot_cmp")
+        copilot_cmp.setup(opts)
+        -- attach cmp source whenever copilot attaches
+        -- fixes lazy-loading issues with the copilot cmp source
+        LazyVim.lsp.on_attach(function(client)
+          copilot_cmp._on_insert_enter({})
+        end, "copilot")
+      end,
     },
   },
   config = function()
@@ -47,7 +55,7 @@ return {
         ["<CR>"] = cmp.mapping.confirm({ select = false }),
       }),
       sources = cmp.config.sources({
-        { name = "codeium", group_index = 1, priority = 100 },
+        { name = "copilot", group_index = 1, priority = 100 },
         { name = "nvim_lsp" },
         { name = "luasnip" },
         { name = "buffer" },
@@ -57,12 +65,12 @@ return {
       formatting = {
         fields = { "abbr", "kind", "menu" },
         expandable_indicator = true,
-        symbol_map = { Codeium = icons.kinds["Codeium"] },
         format = lspkind.cmp_format({
           mode = "symbol",
           maxwidth = function()
             return math.floor(0.45 * vim.o.columns)
           end,
+          symbol_map = { Copilot = "" },
           ellipsis_char = "...",
         }),
       },

@@ -1,5 +1,6 @@
 return {
   "nvim-lualine/lualine.nvim",
+  dependencies = { "nvim-tree/nvim-web-devicons", "AndreM222/copilot-lualine" },
   event = "VeryLazy",
   init = function()
     vim.g.lualine_laststatus = vim.o.laststatus
@@ -19,6 +20,8 @@ return {
     local icons = LazyVim.config.icons
 
     vim.o.laststatus = vim.g.lualine_laststatus
+
+    local palette = require("catppuccin.palettes").get_palette("mocha")
 
     local opts = {
       options = {
@@ -90,6 +93,24 @@ return {
               end
             end,
           },
+          {
+            "copilot",
+            show_colors = true,
+            show_loading = true,
+            symbols = {
+              status = {
+                hl = {
+                  enabled = palette.green,
+                  sleep = palette.blue,
+                  disabled = nil,
+                  warning = palette.yellow,
+                  unknown = palette.red,
+                },
+              },
+              spinners = require("copilot-lualine.spinners").dots,
+              spinner_color = palette.sapphire,
+            },
+          },
         },
         lualine_y = {
           { "progress", separator = " ", padding = { left = 1, right = 0 } },
@@ -125,8 +146,6 @@ return {
         end,
       })
     end
-
-    table.insert(opts.sections.lualine_x, 2, LazyVim.lualine.cmp_source("codeium"))
 
     return opts
   end,

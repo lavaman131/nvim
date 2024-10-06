@@ -12,12 +12,6 @@ return {
     "saadparwaiz1/cmp_luasnip", -- for autocompletion
     "rafamadriz/friendly-snippets", -- useful snippets
     "onsails/lspkind.nvim", -- vs-code like pictograms
-    {
-      "Exafunction/codeium.nvim",
-      cmd = "Codeium",
-      build = ":Codeium Auth",
-      opts = {},
-    },
   },
   config = function()
     local cmp = require("cmp")
@@ -47,7 +41,6 @@ return {
         ["<CR>"] = cmp.mapping.confirm({ select = false }),
       }),
       sources = cmp.config.sources({
-        { name = "codeium", group_index = 1, priority = 100 },
         { name = "nvim_lsp" },
         { name = "luasnip" },
         { name = "buffer" },
@@ -62,7 +55,7 @@ return {
           maxwidth = function()
             return math.floor(0.45 * vim.o.columns)
           end,
-          symbol_map = { Codeium = LazyVim.config.icons.kinds["Codeium"] },
+          symbol_map = {},
           ellipsis_char = "...",
         }),
       },

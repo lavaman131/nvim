@@ -1,6 +1,6 @@
 return {
   "nvim-lualine/lualine.nvim",
-  dependencies = { "nvim-tree/nvim-web-devicons", "AndreM222/copilot-lualine" },
+  dependencies = { "nvim-tree/nvim-web-devicons" },
   event = "VeryLazy",
   init = function()
     vim.g.lualine_laststatus = vim.o.laststatus
@@ -128,8 +128,6 @@ return {
         end,
       })
     end
-
-    table.insert(opts.sections.lualine_x, 2, LazyVim.lualine.cmp_source("codeium"))
 
     return opts
   end,

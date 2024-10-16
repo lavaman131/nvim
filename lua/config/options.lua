@@ -5,3 +5,4 @@
 local opt = vim.opt
 
 opt.wrap = true -- enable line wrap
+opt.relativenumber = false

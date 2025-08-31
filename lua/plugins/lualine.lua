@@ -21,8 +21,6 @@ return {
 
     vim.o.laststatus = vim.g.lualine_laststatus
 
-    local palette = require("catppuccin.palettes").get_palette("mocha")
-
     local opts = {
       options = {
         theme = "auto",

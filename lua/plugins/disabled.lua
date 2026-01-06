@@ -1,1 +1,1 @@
-../../../../dotfiles/.config/nvim/lua/plugins/disabled.lua
+return { "folke/snacks.nvim", opts = { dashboard = { enabled = false } } }

@@ -19,3 +19,8 @@ vim.g.clipboard = {
     ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
   },
 }
+
+local perl_host = vim.fn.fnamemodify(vim.fn.stdpath("data"), ":h") .. "/nvim-perl/bin/nvim-perl"
+if vim.fn.executable(perl_host) == 1 then
+  vim.g.perl_host_prog = perl_host
+end
